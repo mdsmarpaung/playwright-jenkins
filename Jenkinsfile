@@ -29,10 +29,16 @@ pipeline {
     post {
         always {
             archiveArtifacts artifacts: 'playwright-report/**', fingerprint: true
+
             publishHTML([
-                reportDir: 'playwright-report',
-                reportFiles: 'index.html',
-                reportName: 'Playwright Test Report'
+                [
+                    allowMissing: false,
+                    alwaysLinkToLastBuild: true,
+                    keepAll: true,
+                    reportDir: 'playwright-report',
+                    reportFiles: 'index.html',
+                    reportName: 'Playwright Test Report'
+                ]
             ])
         }
     }
